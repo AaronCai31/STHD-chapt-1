@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>惧怖之街 Geistnacht - TRPG 模组宣传</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Noto+Serif+SC:wght@300;500;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind Config for Custom Colors/Fonts -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'abyss': '#020617',
+                        'moon-glow': '#e2e8f0',
+                        'blood-dry': '#881337',
+                        'fog': '#334155',
+                    },
+                    fontFamily: {
+                        'serif': ['"Noto Serif SC"', 'serif'],
+                        'display': ['"Cinzel"', 'serif'],
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'fade-in-up': 'fadeInUp 1s ease-out forwards',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Utilities */
+        body {
+            background-color: #020617;
+            color: #94a3b8;
+            font-family: 'Noto Serif SC', serif;
+            overflow-x: hidden;
+        }
+
+        /* 碎裂效果文字 */
+        .shattered-text {
+            text-shadow: 2px 2px 0px rgba(136, 19, 55, 0.3), -1px -1px 0 rgba(226, 232, 240, 0.1);
+            letter-spacing: 0.1em;
+        }
+
+        /* 滚动显现效果类 */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 噪点背景遮罩 */
+        .noise-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            background: url('data:image/svg+xml;utf8,%3Csvg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="noiseFilter"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100%25" height="100%25" filter="url(%23noiseFilter)" opacity="0.05"/%3E%3C/svg%3E');
+            z-index: 50;
+        }
+        
+        /* 细微的呼吸光晕 */
+        .glow-spot {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(148, 163, 184, 0.05) 0%, rgba(2, 6, 23, 0) 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-blood-dry selection:text-white">
+
+    <!-- 全局噪点层 -->
+    <div class="noise-overlay"></div>
+
+    <!-- Hero Section -->
+    <header class="relative h-screen flex flex-col justify-center items-center text-center px-4 overflow-hidden">
+        <!-- 背景装饰 -->
+        <div class="absolute top-0 left-0 w-full h-full opacity-30 z-0">
+             <img src="./images/Lunaha Nightmare.png" alt="崩解碎月高悬在哥特式城市上空，色调阴冷黑暗" class="w-full h-full object-cover">
+        </div>
+        <div class="absolute inset-0 bg-gradient-to-b from-abyss/80 via-abyss/60 to-abyss z-10"></div>
+
+        <!-- 内容 -->
+        <div class="relative z-20 max-w-4xl mx-auto space-y-6">
+            <h2 class="text-blood-dry tracking-[0.5em] text-sm md:text-base font-display uppercase animate-pulse-slow">
+                Geistnacht
+            </h2>
+            <h1 class="text-5xl md:text-8xl font-bold text-moon-glow shattered-text leading-tight mb-4">
+                惧怖之街
+            </h1>
+            <div class="h-px w-24 bg-gradient-to-r from-transparent via-blood-dry to-transparent mx-auto my-8"></div>
+            <p class="text-xl md:text-2xl text-slate-300 font-light italic opacity-90">
+                “恶夜已至，而你只是来得太迟。”
+            </p>
+        </div>
+
+        <!-- 向下指引 -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce z-20 text-slate-500">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
+        </div>
+    </header>
+
+    <!-- Intro: The Awakening -->
+    <section class="relative py-24 px-6 md:px-12 bg-abyss">
+        <div class="max-w-2xl mx-auto text-center space-y-8 reveal">
+            <p class="text-lg md:text-xl leading-relaxed text-slate-400">
+                当<span class="text-moon-glow border-b border-slate-700">崩解碎月</span>高悬在头顶之时，你们只记得看向了天空，随后记忆便如烟消散。
+            </p>
+            <p class="text-lg md:text-xl leading-relaxed text-slate-400">
+                幽灵大军从天而降，恐怖的幻象如潮水般涌来。<br>
+                你们在广场上的一大片棺材碎片中醒来，满身灰尘。
+            </p>
+            <blockquote class="mt-12 p-6 border-l-2 border-blood-dry bg-slate-900/30 italic text-slate-300">
+                “别害怕陌生的街道——害怕的是，它们记得你。”
+            </blockquote>
+        </div>
+    </section>
+
+    <!-- Story Locations Grid -->
+    <main class="max-w-6xl mx-auto px-6 py-12 space-y-32">
+        
+        <!-- Location 1: 卢亚纳哈之影 -->
+        <article class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center reveal group">
+            <div class="relative overflow-hidden border border-slate-800 rounded-sm shadow-2xl shadow-black">
+                <div class="absolute inset-0 bg-blood-dry/10 group-hover:bg-transparent transition duration-700 z-10"></div>
+                <img src="./images/Lunaha Nightmare.png" alt="寂静的街道，路灯闪烁，墙角的影子仿佛在呼吸" class="w-full h-full object-cover transform group-hover:scale-105 transition duration-1000 grayscale group-hover:grayscale-0">
+            </div>
+            <div class="space-y-6 text-left">
+                <div class="flex items-center space-x-4">
+                    <span class="h-px w-12 bg-slate-600"></span>
+                    <h3 class="text-2xl text-moon-glow font-bold">卢亚纳哈之影</h3>
+                </div>
+                <p class="leading-loose text-slate-400">
+                    你在碎月下醒来。空气像被抽干的肺一样沉重，世界却仿佛已经忘记了你本应是谁。
+                    城市寂静得像被抽走了灵魂，而街角的影子正在轻轻呼吸。
+                    灯火在荒街尽头颤抖，如同溺水者最后的指尖。
+                </p>
+                <p class="text-sm text-blood-dry font-display tracking-widest pt-4">
+                    “碎裂的月光会落在每一个抬头之人的眼里。”
+                </p>
+            </div>
+        </article>
+
+        <!-- Location 2: 黑色广场 -->
+        <article class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center reveal group md:flex-row-reverse">
+            <!-- Order switch for layout variation on desktop -->
+            <div class="md:order-2 relative overflow-hidden border border-slate-800 rounded-sm shadow-2xl shadow-black">
+                <div class="absolute inset-0 bg-blood-dry/10 group-hover:bg-transparent transition duration-700 z-10"></div>
+                <img src="./images/Black ground.png" alt="古老的广场石砖，残破的旗帜，隐约的血迹" class="w-full h-full object-cover transform group-hover:scale-105 transition duration-1000 grayscale group-hover:grayscale-0">
+            </div>
+            <div class="md:order-1 space-y-6 text-left md:text-right">
+                <div class="flex items-center space-x-4 md:justify-end">
+                    <h3 class="text-2xl text-moon-glow font-bold">黑色广场</h3>
+                    <span class="h-px w-12 bg-slate-600"></span>
+                </div>
+                <p class="leading-loose text-slate-400">
+                    广场静静等待，血迹比石砖更古老。倒下者的名字早已无人记得，但旗帜仍在颤抖——即使风早已死去。
+                    若胜者从未被记录，那么失败者究竟是被埋葬了……还是仍在行走？
+                </p>
+                <div class="bg-slate-900/50 p-4 border border-slate-800/50 rounded inline-block text-left">
+                    <p class="text-xs text-slate-500 italic">
+                        “若必须选择，请选择继续向前，因为原地停留的代价，比死亡更难言说。”
+                    </p>
+                </div>
+            </div>
+        </article>
+
+        <!-- Location 3: 大教堂 -->
+        <article class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center reveal group">
+            <div class="relative overflow-hidden border border-slate-800 rounded-sm shadow-2xl shadow-black">
+                <div class="absolute inset-0 bg-blood-dry/10 group-hover:bg-transparent transition duration-700 z-10"></div>
+                <img src="./images/Church.png" alt="巨大的橡木门，高耸入云的钟塔遮挡月光" class="w-full h-full object-cover transform group-hover:scale-105 transition duration-1000 grayscale group-hover:grayscale-0">
+            </div>
+            <div class="space-y-6 text-left">
+                <div class="flex items-center space-x-4">
+                    <span class="h-px w-12 bg-slate-600"></span>
+                    <h3 class="text-2xl text-moon-glow font-bold">大教堂</h3>
+                </div>
+                <p class="leading-loose text-slate-400">
+                    高耸入云的钟塔遮挡了月光，钟声敲响，不是为了祈祷，而是为了提醒所有幸存者：黎明尚未被赦免。
+                    推开教堂巨大的橡木门，一股混合着熏香、烛火与微弱血腥气的温暖空气扑面而来。
+                </p>
+            </div>
+        </article>
+    </main>
+
+    <!-- The Climax / Quote -->
+    <section class="relative py-32 bg-fixed bg-center bg-cover bg-no-repeat" style="background-image: linear-gradient(rgba(2,6,23,0.9), rgba(2,6,23,0.8)), url('https://placehold.co/1920x600/220000/000000?text=Bell+Tower+Texture');">
+        <div class="max-w-4xl mx-auto px-6 text-center reveal">
+            <svg class="w-12 h-12 text-blood-dry mx-auto mb-6 opacity-80" fill="currentColor" viewBox="0 0 24 24"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2zm-2 1H8v-6c0-2.48 1.51-4.5 4-4.5s4 2.02 4 4.5v6z"></path></svg>
+            <h2 class="text-3xl md:text-5xl font-bold text-slate-100 leading-tight mb-8">
+                “教堂的钟声再次敲响...”
+            </h2>
+            <p class="text-xl md:text-2xl text-blood-dry font-serif italic">
+                “但这一次，洪亮的钟声里似乎夹杂着一种……充满恨意的尖啸回声”
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer / CTA -->
+    <footer class="bg-black py-20 px-6 border-t border-slate-900 text-center relative overflow-hidden">
+        <div class="glow-spot top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2"></div>
+        
+        <div class="relative z-10 space-y-8 reveal">
+            <h3 class="text-slate-500 uppercase tracking-widest text-sm font-bold">Roleplay Module</h3>
+            
+            <div class="py-4">
+                <a href="#" class="inline-block group relative px-8 py-4 bg-transparent overflow-hidden rounded border border-slate-600 hover:border-blood-dry transition-colors duration-300">
+                    <div class="absolute inset-0 w-0 bg-blood-dry transition-all duration-[250ms] ease-out group-hover:w-full opacity-20"></div>
+                    <span class="relative text-moon-glow font-display text-xl tracking-widest group-hover:text-white transition-colors">
+                        参与猎杀
+                    </span>
+                </a>
+            </div>
+            
+            <!-- Hidden Copyright as requested -->
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Simple Intersection Observer for scroll animations
+        document.addEventListener('DOMContentLoaded', () => {
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, observerOptions);
+
+            const revealElements = document.querySelectorAll('.reveal');
+            revealElements.forEach(el => observer.observe(el));
+        });
+    </script>
+</body>
+</html>
